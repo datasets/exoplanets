@@ -1,0 +1,279 @@
+{
+  "name": "exoplanets",
+  "title": "Confirmed Exoplanets: Every Known Planet beyond the Solar System",
+  "description": "Every confirmed planet outside the solar system, about 6,500, with its discovery year, method and telescope, size, mass, orbit, star and distance, plus discoveries per year by method. Three in four were found by the transit method, and over half by NASA's Kepler telescope; 2016 was the record year, with 1,503. The nearest, around Proxima Centauri, is 4.2 light years away. From the NASA Exoplanet Archive, updated weekly.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "exoplanets",
+    "planets",
+    "astronomy",
+    "Kepler",
+    "TESS",
+    "NASA",
+    "transit method",
+    "radial velocity",
+    "Proxima Centauri",
+    "space"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "NASA Exoplanet Archive data are freely available (NASA, operated by Caltech/IPAC); the archive asks users to acknowledge it: \"This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program.\"",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NASA Exoplanet Archive, Planetary Systems Composite Parameters table (pscomppars), via the TAP service",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&config=PSCompPars"
+    },
+    {
+      "title": "NASA Exoplanet Archive TAP service",
+      "path": "https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 45,
+    "gate": {
+      "resources": {
+        "planets": {
+          "key": "planet",
+          "minRows": 6000
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "discoveries",
+      "path": "data/discoveries.csv",
+      "title": "Planets discovered per year, by method",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "discovery_method"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of discovery."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Method of discovery."
+          },
+          {
+            "name": "planets",
+            "type": "integer",
+            "description": "Confirmed planets discovered that year by that method."
+          }
+        ]
+      }
+    },
+    {
+      "name": "planets",
+      "path": "data/planets.csv",
+      "title": "Every confirmed exoplanet, one row per planet",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "planet"
+        ],
+        "fields": [
+          {
+            "name": "planet",
+            "type": "string",
+            "description": "Planet name."
+          },
+          {
+            "name": "host_star",
+            "type": "string",
+            "description": "Name of the star it orbits."
+          },
+          {
+            "name": "stars_in_system",
+            "type": "integer",
+            "description": "Number of stars in the system."
+          },
+          {
+            "name": "planets_in_system",
+            "type": "integer",
+            "description": "Number of known planets in the system."
+          },
+          {
+            "name": "discovery_year",
+            "type": "year",
+            "description": "Year the discovery was published."
+          },
+          {
+            "name": "discovery_method",
+            "type": "string",
+            "description": "Method of discovery (Transit, Radial Velocity, Microlensing, Imaging, ...)."
+          },
+          {
+            "name": "discovery_facility",
+            "type": "string",
+            "description": "Telescope, satellite or observatory that made the discovery."
+          },
+          {
+            "name": "orbital_period_days",
+            "type": "number",
+            "description": "Time to orbit its star, days."
+          },
+          {
+            "name": "orbit_semi_major_axis_au",
+            "type": "number",
+            "description": "Average distance from its star, astronomical units (Earth-Sun distance = 1)."
+          },
+          {
+            "name": "radius_earths",
+            "type": "number",
+            "description": "Planet radius, Earth radii."
+          },
+          {
+            "name": "mass_earths",
+            "type": "number",
+            "description": "Planet mass (or minimum mass), Earth masses."
+          },
+          {
+            "name": "equilibrium_temperature_k",
+            "type": "number",
+            "description": "Estimated equilibrium temperature, kelvin."
+          },
+          {
+            "name": "star_spectral_type",
+            "type": "string",
+            "description": "Spectral type of the star."
+          },
+          {
+            "name": "star_temperature_k",
+            "type": "number",
+            "description": "Star's surface temperature, kelvin."
+          },
+          {
+            "name": "star_radius_suns",
+            "type": "number",
+            "description": "Star radius, solar radii."
+          },
+          {
+            "name": "star_mass_suns",
+            "type": "number",
+            "description": "Star mass, solar masses."
+          },
+          {
+            "name": "distance_parsecs",
+            "type": "number",
+            "description": "Distance from the Sun, parsecs (1 parsec = 3.26 light years)."
+          },
+          {
+            "name": "ra_degrees",
+            "type": "number",
+            "description": "Right ascension, degrees."
+          },
+          {
+            "name": "dec_degrees",
+            "type": "number",
+            "description": "Declination, degrees."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "discoveries",
+      "title": "Kepler's planet haul made 2016 the record year for discoveries, with 1,503 planets",
+      "description": "Confirmed exoplanets by year of discovery and method, 1992 to 2026 (2026 so far).",
+      "resources": [
+        "discoveries"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.planets)",
+            "as": "n"
+          },
+          {
+            "calculate": "indexof(['Transit','Radial Velocity','Microlensing','Imaging'], datum.discovery_method) >= 0 ? datum.discovery_method : 'Other'",
+            "as": "Method"
+          }
+        ],
+        "mark": {
+          "type": "bar"
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "ordinal",
+            "axis": {
+              "title": null,
+              "labelAngle": -90,
+              "values": [
+                1995,
+                2000,
+                2005,
+                2010,
+                2015,
+                2020,
+                2025
+              ]
+            }
+          },
+          "y": {
+            "aggregate": "sum",
+            "field": "n",
+            "type": "quantitative",
+            "axis": {
+              "title": "Planets discovered"
+            }
+          },
+          "color": {
+            "field": "Method",
+            "type": "nominal",
+            "title": null,
+            "sort": [
+              "Transit",
+              "Radial Velocity",
+              "Microlensing",
+              "Imaging",
+              "Other"
+            ]
+          },
+          "tooltip": [
+            {
+              "field": "yr",
+              "type": "ordinal",
+              "title": "Year"
+            },
+            {
+              "field": "Method",
+              "type": "nominal"
+            },
+            {
+              "aggregate": "sum",
+              "field": "n",
+              "type": "quantitative",
+              "title": "Planets"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
