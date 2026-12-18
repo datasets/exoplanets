@@ -18,8 +18,8 @@
   ],
   "licenses": [
     {
-      "name": "US-PD",
-      "title": "NASA Exoplanet Archive data are freely available (NASA, operated by Caltech/IPAC); the archive asks users to acknowledge it: \"This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program.\"",
+      "name": "CC-BY-4.0",
+      "title": "Package licence chosen by the publisher. The NASA Exoplanet Archive (operated by Caltech/IPAC for NASA) states no licence; its data are factual measurements compiled from published papers, and it asks users to acknowledge it: \"This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program.\" CC BY carries that acknowledgement.",
       "path": "https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html"
     }
   ],

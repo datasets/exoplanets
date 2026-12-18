@@ -16,7 +16,7 @@ Values come from the archive's composite table, which picks the best available m
 
 ## Source and licence
 
-[NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/), [Planetary Systems Composite Parameters](https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&config=PSCompPars) table, via its TAP service. The archive's data are freely available; it asks to be acknowledged: "This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program."
+[NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/), [Planetary Systems Composite Parameters](https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&config=PSCompPars) table, via its TAP service. The archive states no licence; its data are factual measurements compiled from published papers. It asks to be acknowledged: "This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program." For individual values it also asks that the original paper be cited (the archive lists the reference for each). We label the package CC-BY-4.0 to carry the acknowledgement.
 
 ## Upkeep
 

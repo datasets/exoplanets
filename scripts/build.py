@@ -29,10 +29,10 @@ COLS = {
 
 
 def clean(v):
+    # Keep the archive's precision; only drop trailing zeros after a decimal point.
     v = v.strip()
-    if v and any(c.isdigit() for c in v) and v.replace(".", "", 1).replace("-", "", 1).replace("e", "", 1).replace("+", "", 1).isdigit():
-        f = float(v)
-        return str(int(f)) if f.is_integer() and "." not in v else f"{f:.6g}"
+    if "." in v and "e" not in v.lower():
+        v = v.rstrip("0").rstrip(".")
     return v
 
 
