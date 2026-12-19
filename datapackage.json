@@ -1,7 +1,7 @@
 {
   "name": "exoplanets",
   "title": "Confirmed Exoplanets: Every Known Planet beyond the Solar System",
-  "description": "Every confirmed planet outside the solar system, about 6,500, with its discovery year, method and telescope, size, mass, orbit, star and distance, plus discoveries per year by method. Three in four were found by the transit method, and over half by NASA's Kepler telescope; 2016 was the record year, with 1,503. The nearest, around Proxima Centauri, is 4.2 light years away. From the NASA Exoplanet Archive, updated weekly.",
+  "description": "Three in four of the 6,500 confirmed exoplanets were found by the transit method, and over half by NASA's Kepler telescope; 2016 was the record year, with 1,503, and the nearest, around Proxima Centauri, is 4.2 light years away. Every confirmed planet outside the solar system, with its discovery year, method and telescope, size, mass, orbit, star and distance, plus discoveries per year by method, from the NASA Exoplanet Archive. Updated weekly.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
